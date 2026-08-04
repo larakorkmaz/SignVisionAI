@@ -33,11 +33,32 @@ while True:
         for hand_landmarks in results.multi_hand_landmarks:
 
             index_tip = hand_landmarks.landmark[8]
+            index_pip = hand_landmarks.landmark[6]
+            
+            middle_tip = hand_landmarks.landmark[12]
+            middle_pip = hand_landmarks.landmark[10]
+            
+            ring_tip = hand_landmarks.landmark[16]
+            ring_pip = hand_landmarks.landmark[14]
+            
+            pinky_tip = hand_landmarks.landmark[20]
+            pinky_pip = hand_landmarks.landmark[18]
             
             thumb_tip = hand_landmarks.landmark[4]
+            thumb_pip = hand_landmarks.landmark[2]
 
             frame_height, frame_width, _ = frame.shape
-
+            
+            index_open = index_tip.y < index_pip.y
+            middle_open = middle_tip.y < middle_pip.y
+            ring_open = ring_tip.y < ring_pip.y
+            pinky_open = pinky_tip.y < pinky_pip.y
+            
+            if index_open and middle_open and not ring_open and not pinky_open:
+                sign = "V"
+            else:
+                sign = ""
+            
             x_pixel = int(index_tip.x * frame_width)
             y_pixel = int(index_tip.y * frame_height)
             
@@ -130,6 +151,55 @@ while True:
             2
         )
         
+        cv2.putText(
+            frame,
+            "INDEX OPEN" if index_open else "INDEX CLOSED",
+            (30, 340),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.8,
+            (255, 255, 255),
+            2
+        )
+        
+        cv2.putText(
+            frame,
+            "MIDDLE OPEN" if middle_open else "MIDDLE CLOSED",
+            (30, 380),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.8,
+            (255, 255, 255),
+            2
+        )
+        
+        cv2.putText(
+            frame,
+            "RING OPEN" if ring_open else "RING CLOSED",
+            (30, 420),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.8,
+            (255, 255, 255),
+            2
+        )
+        
+        cv2.putText(
+            frame,
+            "PINKY OPEN" if pinky_open else "PINKY CLOSED",
+            (30, 460),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.8,
+            (255, 255, 255),
+            2
+        )
+        
+        cv2.putText(
+            frame,
+            f"SIGN: {sign}",
+            (30, 500),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            (0, 255, 0),
+            2
+        )       
 
     cv2.imshow("Camera", frame)
 
