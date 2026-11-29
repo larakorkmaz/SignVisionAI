@@ -1,1 +1,2 @@
-.venv//dataset/landmarks.csv
+.venv/
+/dataset/landmarks.csv
