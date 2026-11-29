@@ -10,7 +10,7 @@ hand_detector = mp.solutions.hands.Hands(
     min_tracking_confidence=0.5,
 )
 
-label = "F"
+label = "H"
 
 while True:
     ret, frame = camera.read()
